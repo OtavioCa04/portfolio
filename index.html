@@ -176,7 +176,16 @@ nav .sep { height: 0.4rem; }
 
 .rail .social { order: 1; margin-top: -0.75rem; }
 .rail nav { order: 2; }
-@media (min-width: 1024px) { .rail { justify-content: flex-start; } .rail nav { margin-top: 1.5rem; } }
+@media (min-width: 1024px) {
+  .rail { justify-content: flex-start; padding-block: 3.5rem; gap: 1.6rem; overflow-y: auto; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail .who { gap: 0.8rem; }
+  .rail .avatar { width: 72px; height: 72px; }
+  .rail h1 { font-size: clamp(2.1rem, 3.2vw, 2.6rem); }
+  .rail nav { margin-top: 0.5rem; }
+  .rail nav ul { gap: 0.7rem; }
+}
+@media (min-width: 1024px) and (max-height: 700px) { .rail { position: static; height: auto; overflow: visible; } }
 .mail svg { width: 15px; height: 15px; flex: none; }
 
 .lang { position: fixed; z-index: 15; top: calc(env(safe-area-inset-top, 0px) + 14px); right: max(16px, calc(env(safe-area-inset-right, 0px) + 16px)); display: flex; gap: 2px; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
