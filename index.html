@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfólio de Otávio Corrêa Almeida, desenvolvedor full stack (PHP, Angular, TypeScript, Node.js e MySQL).">
+<meta property="og:title" content="Otávio Corrêa Almeida · Desenvolvedor Full Stack">
+<meta property="og:description" content="Experiência, projetos e habilidades.">
+<meta property="og:image" content="https://otavioca04.github.io/portfolio/foto.jpg">
+<link rel="icon" href="foto.jpg">
+<title>Otávio Corrêa Almeida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: two columns, sticky identity rail on the left, scrolling story on the right (inspired by brittanychiang.com + taniarascia.com timeline) */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #142033;
+  --muted: #56627a;
+  --faint: #8a95a8;
+  --line: #dde3ec;
+  --accent: #2b5c8a;
+  --accent-soft: #e3edf7;
+  --glow: rgba(43, 92, 138, 0.07);
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1724; --surface: #132133; --ink: #e4ebf5; --muted: #9aa8bd; --faint: #6c7a90;
+    --line: #213247; --accent: #7fb3e6; --accent-soft: #17304a; --glow: rgba(127, 179, 230, 0.08);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1724; --surface: #132133; --ink: #e4ebf5; --muted: #9aa8bd; --faint: #6c7a90;
+  --line: #213247; --accent: #7fb3e6; --accent-soft: #17304a; --glow: rgba(127, 179, 230, 0.08);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--muted);
+  font-family: var(--body); font-size: 16px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+strong { color: var(--ink); font-weight: 500; }
+
+.spot { pointer-events: none; position: fixed; inset: 0; z-index: 0; background: radial-gradient(560px at var(--x, 30%) var(--y, 20%), var(--glow), transparent 80%); }
+
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 1180px; margin: 0 auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem;
+}
+@media (min-width: 1024px) { .wrap { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 4rem; } }
+
+/* Rail */
+.rail { padding-block: 4rem 1rem; display: flex; flex-direction: column; gap: 2rem; }
+@media (min-width: 1024px) { .rail { position: sticky; top: 0; height: 100vh; padding-block: 6rem; justify-content: space-between; } }
+.who { display: flex; flex-direction: column; gap: 1rem; }
+.avatar {
+  width: 84px; height: 84px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent);
+  display: grid; place-items: center; overflow: hidden;
+  font-family: var(--display); font-weight: 600; font-size: 1.6rem; letter-spacing: 0.02em;
+  border: 1px solid var(--line);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+h1 { margin: 0; font-family: var(--display); font-weight: 700; color: var(--ink); font-size: clamp(2.2rem, 5vw, 3.1rem); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+.role { margin: 0; font-family: var(--display); font-weight: 500; color: var(--ink); font-size: 1.25rem; }
+.tag { margin: 0; max-width: 34ch; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2fa36b; box-shadow: 0 0 0 3px rgba(47,163,107,0.18); }
+
+nav ul { list-style: none; margin: 0; padding: 0; display: none; flex-direction: column; gap: 0.9rem; }
+@media (min-width: 1024px) { nav ul { display: flex; } }
+nav a { display: inline-flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--faint); transition: color .2s; }
+nav a::before { content: ""; height: 1px; width: 32px; background: currentColor; transition: width .2s; }
+nav a:hover, nav a.on { color: var(--ink); }
+nav a:hover::before, nav a.on::before { width: 64px; }
+
+.social { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem; }
+.social a { color: var(--muted); display: inline-flex; transition: color .2s; }
+.social a:hover { color: var(--ink); }
+.social svg { width: 22px; height: 22px; }
+.mail { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.mail:hover { color: var(--ink); border-color: var(--accent); }
+
+/* Story */
+main { padding-block: 1rem 6rem; display: flex; flex-direction: column; gap: 6rem; min-width: 0; }
+@media (min-width: 1024px) { main { padding-block: 6rem; } }
+section { scroll-margin-top: 4rem; }
+.eyebrow { margin: 0 0 1.5rem; font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink); }
+@media (max-width: 1023px) {
+  .eyebrow { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; padding-block: 1rem; margin-inline: -24px; padding-inline: 24px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); }
+}
+.about p { margin: 0 0 1rem; max-width: 62ch; }
+
+/* Timeline (Tania-style) */
+.timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.job { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; padding: 1.25rem; margin-inline: -1.25rem; border-radius: 10px; transition: background .2s; }
+@media (min-width: 640px) { .job { grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.5rem; } }
+.job:hover { background: var(--surface); }
+.when { font-family: var(--mono); font-size: 0.75rem; color: var(--faint); padding-top: 0.25rem; font-variant-numeric: tabular-nums; }
+.job h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.08rem; color: var(--ink); line-height: 1.35; }
+.job h3 span { color: var(--accent); font-weight: 500; }
+.place { margin: 0.1rem 0 0.6rem; font-size: 0.88rem; color: var(--faint); }
+.job ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.95rem; }
+.job li::marker { color: var(--accent); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.9rem; padding: 0; list-style: none; }
+.chips li { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; }
+
+/* Projects */
+.projects { display: flex; flex-direction: column; gap: 0.5rem; }
+.proj { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.25rem; margin-inline: -1.25rem; border-radius: 10px; transition: background .2s; position: relative; }
+@media (min-width: 640px) { .proj { grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.5rem; } }
+.proj:hover { background: var(--surface); }
+.thumb { aspect-ratio: 16 / 10; max-width: 100%; border-radius: 6px; border: 1px solid var(--line); background: var(--accent-soft); display: grid; place-items: center; color: var(--accent); }
+.thumb svg { width: 42%; height: auto; }
+.proj h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.08rem; color: var(--ink); }
+.proj h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.proj h3 .arrow { display: inline-block; transition: transform .2s; color: var(--accent); }
+.proj:hover h3 .arrow { transform: translate(3px, -3px); }
+.proj p { margin: 0.4rem 0 0; font-size: 0.95rem; }
+.badge { display: inline-block; margin-left: 6px; font-family: var(--mono); font-size: 0.66rem; color: var(--faint); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; vertical-align: 2px; }
+.more { margin-top: 1rem; display: inline-flex; gap: 8px; font-weight: 500; color: var(--ink); border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+.more:hover { color: var(--accent); }
+
+/* Skills + education */
+.skills { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+@media (min-width: 640px) { .skills { grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.25rem 1.5rem; } }
+.skills dt { font-family: var(--mono); font-size: 0.75rem; color: var(--faint); padding-top: 0.3rem; }
+.skills dd { margin: 0; }
+.skills .chips { margin-top: 0; }
+
+footer { font-size: 0.85rem; color: var(--faint); max-width: 52ch; }
+footer a { color: var(--muted); border-bottom: 1px solid var(--line); }
+.pill-link { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; font-family: var(--mono); font-size: 0.78rem; color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+.pill-link:hover { border-color: var(--accent); }
+@media (min-width: 1024px) { .only-m { display: none; } }
+nav .sep { height: 0.4rem; }
+.inline-link { color: var(--accent); border-bottom: 1px solid var(--line); }
+.inline-link:hover { border-color: var(--accent); }
+
+/* Experiences view */
+.back { align-self: flex-start; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.back:hover { color: var(--ink); }
+.lead { margin: 0; font-family: var(--display); font-weight: 600; color: var(--ink); font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+.feature { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.panot { height: 148px; color: var(--accent); background: var(--accent-soft); position: relative; }
+.panot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.coords { position: absolute; left: 1.25rem; bottom: 0.9rem; font-family: var(--mono); font-size: 0.72rem; color: var(--ink); background: var(--surface); padding: 3px 8px; border-radius: 4px; border: 1px solid var(--line); }
+.feature-body { padding: 1.5rem 1.25rem 1.75rem; display: flex; flex-direction: column; gap: 1.25rem; }
+@media (min-width: 640px) { .feature-body { padding: 1.75rem 2rem 2rem; } }
+.feature h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.35rem; color: var(--ink); }
+.feature .place { margin: 0.2rem 0 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.stat { background: var(--surface); padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 2px; }
+.stat b { font-family: var(--display); font-weight: 600; font-size: 1.5rem; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.stat span { font-size: 0.8rem; color: var(--faint); }
+.story p { margin: 0 0 1rem; max-width: 62ch; }
+.story p:last-child { margin-bottom: 0; }
+.quote { margin: 0; padding: 1.25rem 1.5rem; border-left: 2px solid var(--accent); border-radius: 0; background: var(--surface); }
+.quote p { margin: 0 0 0.75rem; color: var(--ink); max-width: 60ch; }
+.quote cite { font-style: normal; font-size: 0.85rem; color: var(--faint); }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); font-size: 0.85rem; padding: 8px 14px; border-radius: 8px; z-index: 20; }
+</style>
+<style>body{margin:0} img{max-width:100%;display:block}</style>
+</head>
+<body>
+
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="rail">
+    <div class="who">
+      <div class="avatar" id="avatar"><img src="foto.jpg" alt="Foto de Otávio Corrêa Almeida" width="84" height="84"></div>
+      <h1>Otávio Corrêa Almeida</h1>
+      <p class="role">Desenvolvedor Full Stack</p>
+      <p class="tag">Construo sistemas internos e aplicações web que resolvem o problema de quem usa, do levantamento de requisitos ao deploy.</p>
+      <span class="status">Sorocaba, SP · Analista de Sistemas na Innovatox</span>    </div>
+
+    <nav aria-label="Seções">
+      <ul>
+        <li><a href="#sobre" class="on">Sobre</a></li>
+        <li><a href="#experiencia">Experiência</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#experiencias">Além do código</a></li>
+      </ul>
+    </nav>
+
+    <div class="social">
+      <a href="https://github.com/OtavioCa04" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/otavio-almeida04/" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      </a>
+      <button class="mail" id="mail" type="button" title="Copiar e-mail">otavio.correa04@outlook.com</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section id="sobre" class="about" aria-label="Sobre">
+      <h2 class="eyebrow">Sobre</h2>
+      <p>Sou formado em <strong>Análise e Desenvolvimento de Sistemas pela FATEC Itapetininga</strong> e trabalho com desenvolvimento web full stack, principalmente com PHP, Angular, TypeScript, Node.js e MySQL.</p>
+      <p>Comecei no suporte de TI da Prefeitura de Itapetininga, passei a desenvolver os <strong>sistemas internos de uma indústria de cerca de 300 funcionários</strong> e hoje estou na <strong>Innovatox</strong>, um laboratório de exames toxicológicos, cuidando das aplicações web, das integrações via API e dos ambientes na Microsoft Azure.</p>
+      <p>Gosto de entender a regra de negócio antes de escrever código: conversar com quem usa o sistema, achar onde o processo trava e entregar algo que dê para manter depois. Fora do trabalho, toco projetos próprios para estudar arquitetura, testes e produto, e já passei três meses morando em Barcelona para aprender espanhol do zero.</p>
+    </section>
+
+    <section id="experiencia" aria-label="Experiência">
+      <h2 class="eyebrow">Experiência</h2>
+      <ol class="timeline">
+        <li class="job">
+          <span class="when">set 2026 — hoje</span>
+          <div>
+            <h3>Analista de Sistemas Júnior <span>· Innovatox</span></h3>
+            <p class="place">Laboratório de exames toxicológicos</p>
+            <ul>
+              <li>Desenvolvi a nova versão do site da empresa, com compra de vouchers de exame direto pelo site.</li>
+              <li>Implementei o fluxo de coleta para menores de idade: cadastro do responsável legal, envio e aceite do termo de autorização e bloqueio da liberação do laudo até o termo ser aprovado.</li>
+              <li>Trabalhei na integração com o RENACH para envio de resultados e na liberação automática de laudos, com mudanças coordenadas entre API, front-end, serviço de notificações e portal de parceiros.</li>
+              <li>Mantenho e evoluo relatórios e sistemas internos, atendendo às áreas de negócio.</li>
+            </ul>
+            <ul class="chips"><li>PHP</li><li>Angular</li><li>TypeScript</li><li>MySQL</li><li>APIs REST</li><li>Azure</li></ul>
+          </div>
+        </li>
+        <li class="job">
+          <span class="when">jul — dez 2025</span>
+          <div>
+            <h3>Desenvolvedor Web <span>· Ita Aços</span></h3>
+            <p class="place">Itapetininga, SP · indústria com cerca de 300 funcionários</p>
+            <ul>
+              <li>Desenvolvi sistemas internos completos, do levantamento de requisitos ao deploy em Linux.</li>
+              <li>Criei um sistema de chamados de TI a partir do GLPI, aberto a todos os colaboradores, que organizou os atendimentos por área.</li>
+              <li>Construí um sistema de aprovações financeiras que deu mais confiabilidade ao processo entre os setores.</li>
+              <li>Automatizei a criação de orçamentos para o time de vendas.</li>
+            </ul>
+            <ul class="chips"><li>PHP</li><li>JavaScript</li><li>MySQL</li><li>Linux</li><li>Scrum</li></ul>
+          </div>
+        </li>
+        <li class="job">
+          <span class="when">mai 2024 — mai 2025</span>
+          <div>
+            <h3>Estagiário de TI <span>· Prefeitura de Itapetininga</span></h3>
+            <ul>
+              <li>Suporte técnico a usuários e atendimento de chamados, incluindo configuração de computadores em larga escala.</li>
+              <li>Apoio na gestão de redes e infraestrutura.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projetos" aria-label="Projetos">
+      <h2 class="eyebrow">Projetos</h2>
+      <div class="projects">
+        <article class="proj">
+          <div class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <div>
+            <h3><a href="https://github.com/OtavioCa04/checkin-app">NaRua <span class="arrow">↗</span></a></h3>
+            <p>Sistema de visitas comerciais para equipes externas: check-in por GPS, agenda, cadastro de clientes e contatos, retornos e gestão de usuários com permissões. API REST em PHP 8 com migrations, paginação e testes.</p>
+            <ul class="chips"><li>PHP 8</li><li>Angular</li><li>TypeScript</li><li>MySQL</li></ul>
+          </div>
+        </article>
+        <article class="proj">
+          <div class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg></div>
+          <div>
+            <h3><a href="https://github.com/OtavioCa04/fit-quest">FitQuest <span class="arrow">↗</span></a><span class="badge">TCC</span></h3>
+            <p>App de treino gamificado: você registra os treinos, ganha XP, sobe de nível, mantém a sequência de dias, cumpre missões diárias e desbloqueia conquistas. Feito sozinho do zero ao deploy, com arquitetura em camadas, autenticação por token e rate limiting.</p>
+            <ul class="chips"><li>Node.js</li><li>Express</li><li>TypeScript</li><li>React</li><li>Tailwind</li><li>MySQL</li><li>Railway</li></ul>
+          </div>
+        </article>
+        <article class="proj">
+          <div class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 16h14l-1.5-5.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5L5 16Z"/><path d="M4 16v3h2v-1.5h12V19h2v-3"/><circle cx="8" cy="13.5" r=".8"/><circle cx="16" cy="13.5" r=".8"/></svg></div>
+          <div>
+            <h3><a href="https://github.com/OtavioCa04/octane">GarageHub <span class="arrow">↗</span></a></h3>
+            <p>Rede social para quem curte carros: garagem virtual com dados da tabela FIPE, linha do tempo de modificações, "garagem dos sonhos" com lista de peças, opção de montar um carro igual ao de outro usuário, feed e ranking dos modelos mais sonhados por cidade.</p>
+            <ul class="chips"><li>PHP</li><li>JavaScript</li><li>Migrations</li><li>39 testes de API</li><li>Railway</li></ul>
+          </div>
+        </article>
+        <article class="proj">
+          <div class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/></svg></div>
+          <div>
+            <h3><a href="https://github.com/OtavioCa04/api-catalogo-produtos">API Catálogo de Produtos <span class="arrow">↗</span></a></h3>
+            <p>API REST de e-commerce com validação em Zod, filtros, paginação, erros padronizados, migrations versionadas, testes unitários e de integração e documentação Swagger.</p>
+            <ul class="chips"><li>TypeScript</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>Jest</li></ul>
+          </div>
+        </article>
+        <article class="proj">
+          <div class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M4 12h5m6 0h5"/><circle cx="12" cy="12" r="2.6"/></svg></div>
+          <div>
+            <h3><a href="https://github.com/OtavioCa04/pokedex">Pokémon Team API <span class="arrow">↗</span></a></h3>
+            <p>API para gerenciar treinadores e times integrada à PokeAPI, com regras de negócio (até 6 por time, sem repetição), DTOs, Swagger e front-end em React com Tailwind.</p>
+            <ul class="chips"><li>NestJS</li><li>TypeORM</li><li>PostgreSQL</li><li>Docker</li><li>React</li></ul>
+          </div>
+        </article>
+      </div>
+      <a class="more" href="https://github.com/OtavioCa04?tab=repositories">Ver todos os repositórios no GitHub ↗</a>
+    </section>
+
+    <section id="habilidades" aria-label="Habilidades e formação">
+      <h2 class="eyebrow">Habilidades e formação</h2>
+      <dl class="skills">
+        <dt>Back-end</dt><dd><ul class="chips"><li>PHP</li><li>Node.js</li><li>TypeScript</li><li>NestJS</li><li>Express</li><li>Java · Spring Boot</li><li>APIs REST</li></ul></dd>
+        <dt>Front-end</dt><dd><ul class="chips"><li>Angular</li><li>React</li><li>HTML</li><li>CSS</li><li>Tailwind</li><li>Bootstrap</li><li>jQuery</li></ul></dd>
+        <dt>Dados</dt><dd><ul class="chips"><li>MySQL</li><li>PostgreSQL</li><li>SQL Server</li><li>Prisma</li><li>TypeORM</li></ul></dd>
+        <dt>Infra</dt><dd><ul class="chips"><li>Git</li><li>Docker</li><li>Linux</li><li>Microsoft Azure</li><li>AWS</li></ul></dd>
+        <dt>Práticas</dt><dd><ul class="chips"><li>Testes com Jest</li><li>Swagger / OpenAPI</li><li>Scrum</li><li>Code review</li></ul></dd>
+        <dt>Formação</dt><dd><strong>Tecnólogo em Análise e Desenvolvimento de Sistemas</strong><br>FATEC Itapetininga · concluído em jun 2026</dd>
+        <dt>Idiomas</dt><dd>Português nativo · inglês avançado · espanhol intermediário (curso na Expanish, Barcelona, 2026)</dd>
+      </dl>
+    </section>
+
+    <section id="experiencias" aria-label="Além do código">
+      <h2 class="eyebrow">Além do código</h2>
+      <div style="display:flex; flex-direction:column; gap:2rem;">
+        <p class="lead">Três meses em Barcelona para aprender um idioma do zero.</p>
+
+        <article class="feature">
+          <div class="panot" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="flor" width="56" height="56" patternUnits="userSpaceOnUse">
+                  <rect x="0.5" y="0.5" width="55" height="55" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+                  <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.8">
+                    <circle cx="28" cy="28" r="3.5"/>
+                    <path d="M28 24.5c-3-6-3-12 0-16 3 4 3 10 0 16Z"/>
+                    <path d="M28 31.5c-3 6-3 12 0 16 3-4 3-10 0-16Z"/>
+                    <path d="M24.5 28c-6-3-12-3-16 0 4 3 10 3 16 0Z"/>
+                    <path d="M31.5 28c6-3 12-3 16 0-4 3-10 3-16 0Z"/>
+                  </g>
+                  <g fill="currentColor" fill-opacity="0.5">
+                    <circle cx="0" cy="0" r="3"/><circle cx="56" cy="0" r="3"/><circle cx="0" cy="56" r="3"/><circle cx="56" cy="56" r="3"/>
+                  </g>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#flor)"/>
+            </svg>
+            <span class="coords">Barcelona · 41.39° N, 2.17° E</span>
+          </div>
+          <div class="feature-body">
+            <div>
+              <h3>Intercâmbio de espanhol</h3>
+              <p class="place">Expanish, Barcelona, Espanha · dez 2025 — fev 2026</p>
+            </div>
+            <div class="stats">
+              <div class="stat"><b>96 h</b><span>de aulas intensivas</span></div>
+              <div class="stat"><b>0 → B1.1</b><span>do zero ao intermediário</span></div>
+              <div class="stat"><b>3</b><span>idiomas no currículo</span></div>
+            </div>
+            <div class="story">
+              <p>Eu já tinha um bom nível de inglês e sentia falta de um desafio novo. Então decidi aprender espanhol do jeito mais direto: morando no país. Passei de dezembro a fevereiro em Barcelona, com aulas todos os dias e o resto do tempo vivendo a cidade no idioma.</p>
+              <p>Comecei do zero absoluto e saí no nível B1.1 depois de 96 horas de curso. Mais do que o idioma, a experiência me tirou da zona de conforto: me adaptar a outra cultura, resolver a vida sozinho em outro país e conviver com gente do mundo inteiro.</p>
+              <p>No trabalho, isso aparece no dia a dia. Fico mais à vontade com documentação e conversas em outros idiomas e com ambientes diferentes do que eu conheço.</p>
+            </div>
+            <ul class="chips" style="margin-top:0"><li>Espanhol B1.1</li><li>Imersão cultural</li><li>Adaptação</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-label="Outras conquistas">
+      <h2 class="eyebrow">Outras conquistas</h2>
+      <ol class="timeline">
+        <li class="job">
+          <span class="when">2026</span>
+          <div>
+            <h3>Apresentei o TCC <span>· FitQuest</span></h3>
+            <p class="place">FATEC Itapetininga</p>
+            <ul><li>App de treino gamificado que construí sozinho, do zero ao deploy em produção. <a class="inline-link" href="https://github.com/OtavioCa04/fit-quest">Ver no GitHub ↗</a></li></ul>
+          </div>
+        </li>
+        <li class="job">
+          <span class="when">nov 2025</span>
+          <div>
+            <h3>TOEIC Listening &amp; Reading <span>· 745 pontos</span></h3>
+            <p class="place">ETS · exame oferecido pelo Centro Paula Souza</p>
+            <ul><li>Certificação oficial de inglês, válida até novembro de 2027.</li></ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>Feito com HTML e CSS. Layout inspirado nos portfólios de <a href="https://brittanychiang.com">Brittany Chiang</a> e <a href="https://www.taniarascia.com">Tania Rascia</a>.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var spot = document.getElementById('spot');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    window.addEventListener('pointermove', function (e) {
+      spot.style.setProperty('--x', e.clientX + 'px');
+      spot.style.setProperty('--y', e.clientY + 'px');
+    }, { passive: true });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function mark() {
+    var y = window.scrollY + window.innerHeight * 0.3;
+    var idx = 0;
+    sections.forEach(function (s, i) { if (s && s.offsetTop <= y) idx = i; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) idx = sections.length - 1;
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
+
+  var mail = document.getElementById('mail');
+  mail.addEventListener('click', function () {
+    var text = mail.textContent;
+    function toast(msg) {
+      var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+      document.body.appendChild(t); setTimeout(function () { t.remove(); }, 1800);
+    }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(mail);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      toast('E-mail selecionado');
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { toast('E-mail copiado'); }, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
