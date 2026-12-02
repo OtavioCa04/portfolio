@@ -188,6 +188,10 @@ nav .sep { height: 0.4rem; }
 @media (min-width: 1024px) and (max-height: 700px) { .rail { position: static; height: auto; overflow: visible; } }
 .mail svg { width: 15px; height: 15px; flex: none; }
 
+.plinks { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.9rem; font-family: var(--mono); font-size: 0.75rem; }
+.plinks a { color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+.plinks a:hover { border-color: var(--accent); }
+
 .lang { position: fixed; z-index: 15; top: calc(env(safe-area-inset-top, 0px) + 14px); right: max(16px, calc(env(safe-area-inset-right, 0px) + 16px)); display: flex; gap: 2px; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
 .lang button { display: flex; align-items: center; gap: 6px; border: 0; background: none; cursor: pointer; color: var(--faint); font-family: var(--mono); font-size: 0.72rem; padding: 4px 10px 4px 6px; border-radius: 999px; transition: background .2s, color .2s; }
 .lang button:hover { color: var(--ink); }
@@ -259,7 +263,7 @@ nav .sep { height: 0.4rem; }
         <li class="job">
           <span class="when" data-i18n="j1when">set 2026 — hoje</span>
           <div>
-            <h3 data-i18n="j1title">Analista de Sistemas Júnior <span>· Innovatox</span></h3>
+            <h3 data-i18n="j1title">Analista de Sistemas <span>· Innovatox</span></h3>
             <p class="place" data-i18n="j1place">Laboratório de exames toxicológicos</p>
             <ul>
               <li data-i18n="j1b1">Desenvolvi a nova versão do site da empresa, com compra de vouchers de exame direto pelo site.</li>
@@ -311,17 +315,19 @@ nav .sep { height: 0.4rem; }
         <article class="proj">
           <div class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg></div>
           <div>
-            <h3><a href="https://github.com/OtavioCa04/fit-quest">FitQuest <span class="arrow">↗</span></a><span class="badge" data-i18n="badgeTcc">TCC</span></h3>
+            <h3><a href="https://prime-lightskyblue-sardine-53.hostingersite.com/">FitQuest <span class="arrow">↗</span></a><span class="badge" data-i18n="badgeTcc">TCC</span></h3>
             <p data-i18n="p2">App de treino gamificado: você registra os treinos, ganha XP, sobe de nível, mantém a sequência de dias, cumpre missões diárias e desbloqueia conquistas. Feito sozinho do zero ao deploy, com arquitetura em camadas, autenticação por token e rate limiting.</p>
             <ul class="chips"><li>Node.js</li><li>Express</li><li>TypeScript</li><li>React</li><li>Tailwind</li><li>MySQL</li><li>Railway</li></ul>
+            <div class="plinks"><a href="https://prime-lightskyblue-sardine-53.hostingersite.com/" data-i18n="live">Ver online ↗</a><a href="https://github.com/OtavioCa04/fit-quest" data-i18n="code">Código no GitHub ↗</a></div>
           </div>
         </article>
         <article class="proj">
           <div class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 16h14l-1.5-5.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5L5 16Z"/><path d="M4 16v3h2v-1.5h12V19h2v-3"/><circle cx="8" cy="13.5" r=".8"/><circle cx="16" cy="13.5" r=".8"/></svg></div>
           <div>
-            <h3><a href="https://github.com/OtavioCa04/octane">GarageHub <span class="arrow">↗</span></a></h3>
+            <h3><a href="https://forward-purple-grouse-73.hostingersite.com/">GarageHub <span class="arrow">↗</span></a></h3>
             <p data-i18n="p3">Rede social para quem curte carros: garagem virtual com dados da tabela FIPE, linha do tempo de modificações, "garagem dos sonhos" com lista de peças, opção de montar um carro igual ao de outro usuário, feed e ranking dos modelos mais sonhados por cidade.</p>
             <ul class="chips"><li>PHP</li><li>JavaScript</li><li>Migrations</li><li data-i18n="chipTests">39 testes de API</li><li>Railway</li></ul>
+            <div class="plinks"><a href="https://forward-purple-grouse-73.hostingersite.com/" data-i18n="live">Ver online ↗</a><a href="https://github.com/OtavioCa04/octane" data-i18n="code">Código no GitHub ↗</a></div>
           </div>
         </article>
         <article class="proj">
@@ -446,7 +452,8 @@ nav .sep { height: 0.4rem; }
     about3: 'I like to understand the business rules before writing code: talking to the people who use the system, finding where the process gets stuck and delivering something that is easy to maintain. Outside work, I build side projects to study architecture, testing and product, and I spent three months living in Barcelona to learn Spanish from scratch.',
     hExp: 'Experience',
     j1when: 'Sep 2026 — now',
-    j1title: 'Junior Systems Analyst <span>· Innovatox</span>',
+    j1title: 'Systems Analyst <span>· Innovatox</span>',
+    live: 'Live site ↗', code: 'Code on GitHub ↗',
     j1place: 'Toxicology testing laboratory',
     j1b1: 'Built the new version of the company website, with exam vouchers sold directly online.',
     j1b2: 'Implemented the sample collection flow for minors: legal guardian registration, consent form upload and review, and blocking the report release until the form is approved.',
