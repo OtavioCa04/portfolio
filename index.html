@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Portfólio de Otávio Corrêa Almeida, desenvolvedor full stack (PHP, Angular, TypeScript, Node.js e MySQL).">
+<meta name="description" content="Portfólio de Otávio Corrêa Almeida, desenvolvedor full stack (PHP, Angular, TypeScript, C#/.NET e MySQL).">
 <meta property="og:title" content="Otávio Corrêa Almeida · Desenvolvedor Full Stack">
 <meta property="og:description" content="Experiência, projetos e habilidades.">
 <meta property="og:image" content="https://otavioca04.github.io/portfolio/foto.jpg">
@@ -119,6 +119,7 @@ section { scroll-margin-top: 4rem; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.9rem; padding: 0; list-style: none; }
 .chips li { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; }
+.job .chips { flex-direction: row; gap: 6px; margin-top: 0.9rem; padding: 0; }
 
 /* Projects */
 .projects { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -252,9 +253,9 @@ nav .sep { height: 0.4rem; }
   <main id="home">
     <section id="sobre" class="about">
       <h2 class="eyebrow" data-i18n="hAbout">Sobre</h2>
-      <p data-i18n="about1">Sou formado em <strong>Análise e Desenvolvimento de Sistemas pela FATEC Itapetininga</strong> e trabalho com desenvolvimento web full stack, principalmente com PHP, Angular, TypeScript, Node.js e MySQL.</p>
+      <p data-i18n="about1">Sou formado em <strong>Análise e Desenvolvimento de Sistemas pela FATEC Itapetininga</strong> e trabalho com desenvolvimento web full stack, principalmente com PHP, Angular, TypeScript e MySQL e, mais recentemente, com C# e .NET.</p>
       <p data-i18n="about2">Comecei no suporte de TI da Prefeitura de Itapetininga, passei a desenvolver os <strong>sistemas internos de uma indústria de cerca de 300 funcionários</strong> e hoje estou na <strong>Innovatox</strong>, um laboratório de exames toxicológicos, cuidando das aplicações web, das integrações via API e dos ambientes na Microsoft Azure.</p>
-      <p data-i18n="about3">Gosto de entender a regra de negócio antes de escrever código: conversar com quem usa o sistema, achar onde o processo trava e entregar algo que dê para manter depois. Fora do trabalho, toco projetos próprios para estudar arquitetura, testes e produto, e já passei três meses morando em Barcelona para aprender espanhol do zero.</p>
+      <p data-i18n="about3">Gosto de entender a regra de negócio antes de escrever código: conversar com quem usa o sistema, achar onde o processo trava e entregar algo que dê para manter depois. Fora do trabalho, toco projetos próprios, desenvolvidos com ajuda de IA (Claude Code), para estudar arquitetura, testes e produto, e já passei três meses morando em Barcelona para aprender espanhol do zero.</p>
     </section>
 
     <section id="experiencia">
@@ -269,9 +270,10 @@ nav .sep { height: 0.4rem; }
               <li data-i18n="j1b1">Desenvolvi a nova versão do site da empresa, com compra de vouchers de exame direto pelo site.</li>
               <li data-i18n="j1b2">Implementei o fluxo de coleta para menores de idade: cadastro do responsável legal, envio e aceite do termo de autorização e bloqueio da liberação do laudo até o termo ser aprovado.</li>
               <li data-i18n="j1b3">Trabalhei na integração com o RENACH para envio de resultados e na liberação automática de laudos, com mudanças coordenadas entre API, front-end, serviço de notificações e portal de parceiros.</li>
+              <li data-i18n="j1b5">Assumi o sistema que interpreta e armazena os resultados de exames exportados em XML pelos equipamentos do laboratório, com API em C# e ASP.NET Core, Entity Framework Core e Angular.</li>
               <li data-i18n="j1b4">Mantenho e evoluo relatórios e sistemas internos, atendendo às áreas de negócio.</li>
             </ul>
-            <ul class="chips"><li>PHP</li><li>Angular</li><li>TypeScript</li><li>MySQL</li><li data-i18n="chipRest">APIs REST</li><li>Azure</li></ul>
+            <ul class="chips"><li>PHP</li><li>C# · .NET</li><li>Angular</li><li>TypeScript</li><li>MySQL</li><li data-i18n="chipRest">APIs REST</li><li>Azure</li></ul>
           </div>
         </li>
         <li class="job">
@@ -317,8 +319,8 @@ nav .sep { height: 0.4rem; }
           <div>
             <h3><a href="https://prime-lightskyblue-sardine-53.hostingersite.com/">FitQuest <span class="arrow">↗</span></a><span class="badge" data-i18n="badgeTcc">TCC</span></h3>
             <p data-i18n="p2">App de treino gamificado: você registra os treinos, ganha XP, sobe de nível, mantém a sequência de dias, cumpre missões diárias e desbloqueia conquistas. Feito sozinho do zero ao deploy, com arquitetura em camadas, autenticação por token e rate limiting.</p>
-            <ul class="chips"><li>Node.js</li><li>Express</li><li>TypeScript</li><li>React</li><li>Tailwind</li><li>MySQL</li><li>Railway</li></ul>
-            <div class="plinks"><a href="https://prime-lightskyblue-sardine-53.hostingersite.com/" data-i18n="live">Ver online ↗</a><a href="https://github.com/OtavioCa04/fit-quest" data-i18n="code">Código no GitHub ↗</a></div>
+            <ul class="chips"><li>Node.js</li><li>Express</li><li>TypeScript</li><li>React</li><li>Tailwind</li><li>MySQL</li><li>Hostinger</li></ul>
+            <div class="plinks"><a href="https://prime-lightskyblue-sardine-53.hostingersite.com/" data-i18n="live">Ver online ↗</a><a href="https://github.com/OtavioCa04/fitquest" data-i18n="code">Código no GitHub ↗</a></div>
           </div>
         </article>
         <article class="proj">
@@ -326,7 +328,7 @@ nav .sep { height: 0.4rem; }
           <div>
             <h3><a href="https://forward-purple-grouse-73.hostingersite.com/">GarageHub <span class="arrow">↗</span></a></h3>
             <p data-i18n="p3">Rede social para quem curte carros: garagem virtual com dados da tabela FIPE, linha do tempo de modificações, "garagem dos sonhos" com lista de peças, opção de montar um carro igual ao de outro usuário, feed e ranking dos modelos mais sonhados por cidade.</p>
-            <ul class="chips"><li>PHP</li><li>JavaScript</li><li>Migrations</li><li data-i18n="chipTests">39 testes de API</li><li>Railway</li></ul>
+            <ul class="chips"><li>PHP</li><li>Angular</li><li>Migrations</li><li data-i18n="chipTests">39 testes de API</li><li>Hostinger</li></ul>
             <div class="plinks"><a href="https://forward-purple-grouse-73.hostingersite.com/" data-i18n="live">Ver online ↗</a><a href="https://github.com/OtavioCa04/octane" data-i18n="code">Código no GitHub ↗</a></div>
           </div>
         </article>
@@ -353,11 +355,11 @@ nav .sep { height: 0.4rem; }
     <section id="habilidades">
       <h2 class="eyebrow" data-i18n="hSkills">Habilidades e formação</h2>
       <dl class="skills">
-        <dt>Back-end</dt><dd><ul class="chips"><li>PHP</li><li>Node.js</li><li>TypeScript</li><li>NestJS</li><li>Express</li><li>Java · Spring Boot</li><li data-i18n="chipRest">APIs REST</li></ul></dd>
+        <dt>Back-end</dt><dd><ul class="chips"><li>PHP</li><li>C# · .NET</li><li>Node.js</li><li>TypeScript</li><li>NestJS</li><li>Express</li><li>Java · Spring Boot</li><li data-i18n="chipRest">APIs REST</li></ul></dd>
         <dt>Front-end</dt><dd><ul class="chips"><li>Angular</li><li>React</li><li>HTML</li><li>CSS</li><li>Tailwind</li><li>Bootstrap</li><li>jQuery</li></ul></dd>
-        <dt data-i18n="dtData">Dados</dt><dd><ul class="chips"><li>MySQL</li><li>PostgreSQL</li><li>SQL Server</li><li>Prisma</li><li>TypeORM</li></ul></dd>
+        <dt data-i18n="dtData">Dados</dt><dd><ul class="chips"><li>MySQL</li><li>PostgreSQL</li><li>SQL Server</li><li>Entity Framework Core</li><li>Prisma</li><li>TypeORM</li></ul></dd>
         <dt>Infra</dt><dd><ul class="chips"><li>Git</li><li>Docker</li><li>Linux</li><li>Microsoft Azure</li><li>AWS</li></ul></dd>
-        <dt data-i18n="dtPractices">Práticas</dt><dd><ul class="chips"><li data-i18n="chipJest">Testes com Jest</li><li>Swagger / OpenAPI</li><li>Scrum</li><li>Code review</li></ul></dd>
+        <dt data-i18n="dtPractices">Práticas</dt><dd><ul class="chips"><li data-i18n="chipJest">Testes com Jest</li><li>Swagger / OpenAPI</li><li>Scrum</li><li>Code review</li><li>Claude Code</li></ul></dd>
         <dt data-i18n="dtEdu">Formação</dt><dd data-i18n="edu"><strong>Tecnólogo em Análise e Desenvolvimento de Sistemas</strong><br>FATEC Itapetininga · concluído em jun 2026</dd>
         <dt data-i18n="dtLangs">Idiomas</dt><dd data-i18n="langs">Português nativo · inglês avançado · espanhol intermediário (curso na Expanish, Barcelona, 2026)</dd>
       </dl>
@@ -419,7 +421,7 @@ nav .sep { height: 0.4rem; }
           <div>
             <h3 data-i18n="tccTitle">Apresentei o TCC <span>· FitQuest</span></h3>
             <p class="place">FATEC Itapetininga</p>
-            <ul><li data-i18n="tccBody">App de treino gamificado que construí sozinho, do zero ao deploy em produção. <a class="inline-link" href="https://github.com/OtavioCa04/fit-quest">Ver no GitHub ↗</a></li></ul>
+            <ul><li data-i18n="tccBody">App de treino gamificado que construí sozinho, do zero ao deploy em produção. <a class="inline-link" href="https://github.com/OtavioCa04/fitquest">Ver no GitHub ↗</a></li></ul>
           </div>
         </li>
         <li class="job">
@@ -447,9 +449,9 @@ nav .sep { height: 0.4rem; }
     status: 'Sorocaba, Brazil · Systems Analyst at Innovatox',
     navAbout: 'About', navExp: 'Experience', navProj: 'Projects', navSkills: 'Skills', navBeyond: 'Beyond code',
     hAbout: 'About',
-    about1: 'I have a degree in <strong>Systems Analysis and Development from FATEC Itapetininga</strong> and work as a full stack web developer, mainly with PHP, Angular, TypeScript, Node.js and MySQL.',
+    about1: 'I have a degree in <strong>Systems Analysis and Development from FATEC Itapetininga</strong> and work as a full stack web developer, mainly with PHP, Angular, TypeScript and MySQL and, more recently, with C# and .NET.',
     about2: 'I started in IT support at Itapetininga City Hall, went on to build the <strong>internal systems of a manufacturer with about 300 employees</strong>, and today I work at <strong>Innovatox</strong>, a toxicology testing lab, on web applications, API integrations and Microsoft Azure environments.',
-    about3: 'I like to understand the business rules before writing code: talking to the people who use the system, finding where the process gets stuck and delivering something that is easy to maintain. Outside work, I build side projects to study architecture, testing and product, and I spent three months living in Barcelona to learn Spanish from scratch.',
+    about3: 'I like to understand the business rules before writing code: talking to the people who use the system, finding where the process gets stuck and delivering something that is easy to maintain. Outside work, I build side projects with the help of AI (Claude Code) to study architecture, testing and product, and I spent three months living in Barcelona to learn Spanish from scratch.',
     hExp: 'Experience',
     j1when: 'Sep 2026 — now',
     j1title: 'Systems Analyst <span>· Innovatox</span>',
@@ -458,6 +460,7 @@ nav .sep { height: 0.4rem; }
     j1b1: 'Built the new version of the company website, with exam vouchers sold directly online.',
     j1b2: 'Implemented the sample collection flow for minors: legal guardian registration, consent form upload and review, and blocking the report release until the form is approved.',
     j1b3: 'Worked on the integration with RENACH, Brazil\'s national driver registry, to submit results, and on automatic report release, with coordinated changes across the API, front end, notification service and partner portal.',
+    j1b5: 'Took over the system that parses and stores test results exported as XML by the lab equipment, with a C# and ASP.NET Core API, Entity Framework Core and Angular.',
     j1b4: 'Maintain and improve internal reports and systems for the business teams.',
     chipRest: 'REST APIs',
     j2when: 'Jul — Dec 2025',
@@ -497,7 +500,7 @@ nav .sep { height: 0.4rem; }
     c1: 'Spanish B1.1', c2: 'Cultural immersion', c3: 'Adaptability',
     hOther: 'Other milestones',
     tccTitle: 'Presented my thesis <span>· FitQuest</span>',
-    tccBody: 'Gamified workout app I built solo, from scratch to production deploy. <a class="inline-link" href="https://github.com/OtavioCa04/fit-quest">See on GitHub ↗</a>',
+    tccBody: 'Gamified workout app I built solo, from scratch to production deploy. <a class="inline-link" href="https://github.com/OtavioCa04/fitquest">See on GitHub ↗</a>',
     toeicWhen: 'Nov 2025',
     toeicTitle: 'TOEIC Listening &amp; Reading <span>· 745 points</span>',
     toeicPlace: 'ETS · exam offered by Centro Paula Souza',
